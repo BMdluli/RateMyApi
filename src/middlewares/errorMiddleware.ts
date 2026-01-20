@@ -1,5 +1,5 @@
 import { Request, Response, NextFunction } from "express";
-import { AppError } from "../common/errors/app-error";
+import { AppError } from "../common/errors/app.error";
 import { ZodError } from "zod";
 
 export function errorMiddleware(
@@ -12,7 +12,7 @@ export function errorMiddleware(
   if (err instanceof ZodError) {
     return res.status(400).json({
       message: "Validation failed",
-      errors: err.errors,
+      errors: err.issues, // err.errors is deprecated, using err.issues instead
     });
   }
 
